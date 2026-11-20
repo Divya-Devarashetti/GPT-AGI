@@ -26,6 +26,7 @@ openai.api_key = "api_key"
 def sending_mesz(event=None):
     usr_input = msg.get()
     msg.delete(0, tk.END)
+    txt.see('end')
     txt.insert(tk.END, f'\n\n          {usr_input}'+'\n', 'usr')
 
     completion = openai.ChatCompletion.create(
@@ -45,6 +46,8 @@ def sending_mesz(event=None):
 
 b = Button(root, text="send", bg="brown", activebackground='grey',
            fg="white", font=('Arial'), command=sending_mesz, width=6, height=1)
+
+root.bind('<Return>', sending_mesz)
 b.place(x=240, y=210)
 
 root.mainloop()
