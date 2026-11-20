@@ -34,6 +34,7 @@ chrome_driver = "C:/Users/HP PRO BOOK/Downloads/chromedriver.exe"
 def sending_mesz(event=None):
     usr_input = msg.get()
     msg.delete(0, tk.END)
+    txt.see('end')
     txt.insert(END, f'you:{usr_input}'+'\n','usr')
 
     
@@ -62,6 +63,8 @@ def sending_mesz(event=None):
 
 b = Button(root, text="send", bg="brown", activebackground='grey',
               fg="black", font=('Arial'),command=sending_mesz,width=6,height=1) 
+
+root.bind('<Return>', sending_mesz)
 b.place(x=240, y=210)
 
 
